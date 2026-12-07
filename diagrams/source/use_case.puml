@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+title Use Case Diagram - Taxi Booking System
+actor Customer
+actor Driver
+actor Administrator as Admin
+rectangle "CityCab Taxi Booking System" {
+  usecase "Register account" as UC1
+  usecase "Log in" as LOGIN
+  usecase "Book a taxi" as UC2
+  usecase "View my bookings" as UC3
+  usecase "Update booking" as UC4
+  usecase "Cancel booking" as UC5
+  usecase "View assigned trips" as UC6
+  usecase "View all bookings" as UC7
+  usecase "Assign driver to booking" as UC8
+  usecase "Check driver is free\n(no overlap)" as UC9
+  usecase "Add driver" as UC10
+  usecase "View customers" as UC11
+}
+Customer --> UC1
+Customer --> LOGIN
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Driver --> LOGIN
+Driver --> UC6
+Admin --> LOGIN
+Admin --> UC7
+Admin --> UC8
+Admin --> UC10
+Admin --> UC11
+UC8 .> UC9 : <<include>>
+@enduml

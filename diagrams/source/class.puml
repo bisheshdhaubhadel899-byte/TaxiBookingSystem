@@ -1,0 +1,84 @@
+@startuml
+title Class Diagram - Taxi Booking System
+class TaxiSystem {
+  - storage : Storage
+  - customers : dict
+  - drivers : dict
+  - admins : dict
+  - bookings : dict
+  + load()
+  + save()
+  + login(email, password) : User
+  + register_customer(name, address, phone, email, password)
+  + add_driver(name, phone, email, password, car_model, car_reg)
+  + book_trip(customer, pickup, dropoff, date, time)
+  + update_booking(customer, booking_id, ...)
+  + cancel_booking(customer, booking_id)
+  + bookings_for_customer(customer) : list
+  + trips_for_driver(driver) : list
+  + all_bookings() : list
+  + find_clash(driver_id, booking) : Booking
+  + free_drivers(booking) : list
+  + assign_driver(booking_id, driver_id)
+}
+class Storage {
+  - folder : str
+  + load(filename, default)
+  + save(filename, data)
+  + exists(filename) : bool
+}
+class User {
+  - user_id : str
+  - name : str
+  - email : str
+  - phone : str
+  - password_hash : str
+  + check_password(password) : bool
+  + to_dict() : dict
+  + from_dict(data) : User
+}
+class Customer {
+  - address : str
+  + to_dict() : dict
+}
+class Driver {
+  - car_model : str
+  - car_reg : str
+  + to_dict() : dict
+}
+class Admin
+class Booking {
+  - booking_id : str
+  - customer_id : str
+  - pickup : str
+  - dropoff : str
+  - date : str
+  - time : str
+  - status : str
+  - driver_id : str
+  + start() : datetime
+  + end() : datetime
+  + overlaps(other) : bool
+  + is_active() : bool
+  + is_upcoming() : bool
+  + to_dict() : dict
+}
+class TaxiApp <<GUI>> {
+  - root : Tk
+  - system : TaxiSystem
+  - user : User
+  + show_login()
+  + show_register()
+  + show_dashboard()
+  + open_page(name)
+}
+User <|-- Customer
+User <|-- Driver
+User <|-- Admin
+TaxiSystem *-- "1" Storage
+TaxiSystem *-- "0..*" User
+TaxiSystem *-- "0..*" Booking
+Customer "1" -- "0..*" Booking : makes >
+Driver "0..1" -- "0..*" Booking : is assigned to >
+TaxiApp ..> TaxiSystem : <<uses>>
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+title Activity Diagram - Customer Books a Taxi
+|Customer|
+start
+repeat
+  :Enter email and password;
+|Taxi Booking System|
+repeat while (Login details correct?) is (no - show error) not (yes)
+:Show customer dashboard;
+|Customer|
+repeat
+  :Open "Book a Trip" and enter pickup, drop-off, date, time;
+  :Click "Book taxi";
+|Taxi Booking System|
+repeat while (Details valid? filled in, different, in the future) is (no - show error message) not (yes)
+:Create booking (status = Pending);
+:Save booking to bookings.json;
+:Show confirmation with booking ID;
+|Customer|
+:See booking in "My Bookings" (Pending);
+stop
+@enduml
